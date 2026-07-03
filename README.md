@@ -93,6 +93,10 @@ are unimplemented). Implement `api/observability.py`, wire the three
 middlewares + mount `/metrics` in `api/main.py`, and implement
 `eval_rag_smoke.py`; then re-run.
 
+## Observability
+
+The backend declares three Prometheus metric families: `requests_total`, a counter labeled by `path` and `status`; `request_latency_seconds`, a histogram labeled by `path` that uses the default Prometheus client latency buckets; and `inflight_requests`, an unlabeled gauge for currently active HTTP requests. Read `/metrics` with `curl -L http://localhost:8000/metrics` and look for the `# HELP`, `# TYPE`, and sample lines for those metric names.
+
 ## Tear down
 
 ```bash
